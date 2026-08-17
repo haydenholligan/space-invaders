@@ -1,4 +1,4 @@
-import SwiftUI
+import SwiftTUI
 
 @main
 struct SpaceInvaders: App {
