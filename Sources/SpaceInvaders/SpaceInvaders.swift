@@ -1,9 +1,13 @@
-// The Swift Programming Language
-// https://docs.swift.org/swift-book
+import SwiftUI
 
 @main
-struct SpaceInvaders {
-    static func main() {
-        print("Hello, world!")
+struct SpaceInvaders: App {
+    var body: some Scene {
+        WindowGroup("Space Invaders") {
+            VStack {
+                Text("SPACE INVADERS")
+                Text("Press Control-C to quit")
+            }
+        }
     }
 }
