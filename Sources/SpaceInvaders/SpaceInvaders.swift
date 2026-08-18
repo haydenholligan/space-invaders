@@ -1,3 +1,4 @@
+import Foundation
 import SwiftTUI
 
 @main
@@ -10,13 +11,41 @@ struct SpaceInvaders: App {
 }
 
 struct GameView: View {
+
+    @Environment(\.requestTermination)
+    private var requestTermination
+
     @State private var game = Game()
 
     var body: some View {
-          Canvas(
-              BoardDrawing(game: game),
-              grid: .fullCell
-          )
+        Canvas(
+            BoardDrawing(game: game),
+            grid: .fullCell
+        )
+        .focusable()
+        .onKeyPress { keyPress in
+            if keyPress == KeyPress(.character("c"), modifiers: .ctrl) {
+                _ = requestTermination()
+                return .handled
+            }
+
+            guard keyPress.modifiers == [] else {
+                return .ignored
+            }
+
+            switch keyPress.key {
+            case .arrowLeft:
+                game.movePlayer(.left)
+                return .handled
+
+            case .arrowRight:
+                game.movePlayer(.right)
+                return .handled
+
+            default:
+                return .ignored
+            }
+        }
     }
 }
 
@@ -109,10 +138,10 @@ struct BoardDrawing: CanvasDrawing, Equatable {
             foreground: .blue
         )
     }
-  }
+}
 
 
- struct Board: Equatable {
+struct Board: Equatable {
     let width: Int
     let height: Int
 
@@ -122,17 +151,21 @@ struct BoardDrawing: CanvasDrawing, Equatable {
     }
 }
 
- struct Position: Equatable {
+struct Position: Equatable {
     var x: Int
     var y: Int
 }
 
- struct Player: Equatable {
+struct Player: Equatable {
     var position: Position
 }
 
- struct Invader: Equatable {
+struct Invader: Equatable {
     var position: Position
+}
+
+enum PlayerMovementDirection {
+    case left, right
 }
 
 struct Game: Equatable {
@@ -141,16 +174,45 @@ struct Game: Equatable {
     var player: Player
     var invaders: [Invader]
 
+    // private let timer: DispatchSourceTimer = DispatchSource.makeTimerSource()
+    // private let input = LiveInput()
+
     init() {
         let width = 60
         let height = 24
         self.board = Board(width: 60, height: 24)
         self.player = Player(position: .init(x: width / 2, y: height - 1))
-        
+
         self.invaders = stride(from: 10, to: width - 9, by: 2).flatMap { x in
             stride(from: 1, to: 6, by: 2).map { y in
                 Invader(position: .init(x: x, y: y))
             }
         }
+    }
+
+    mutating func movePlayer(_ direction: PlayerMovementDirection) {
+        switch direction {
+        case .left:
+            player.position.x -= 1
+        case .right:
+            player.position.x += 1
+        }
+    }
+
+    // func start() {
+    //     input.run()
+
+    //     timer.schedule(deadline: .now(), repeating: .milliseconds(1000 / fps))
+    //     timer.setEventHandler { [weak self] in self?.next() }
+    //     timer.resume()
+    // }
+
+    private func next() {
+        // if let playerMovement = input.player {
+        //     board.move(player, direction: playerMovement)
+        //     input.player = nil
+        // }
+
+        // invaders.advance(player1Position: player1.position, player2Position: player2.position)
     }
 }
