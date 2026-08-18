@@ -34,8 +34,7 @@ struct BoardDrawing: CanvasDrawing, Equatable {
         }
 
         drawPlayer(into: &context)
-
-      }
+    }
 
     private func drawTopWall(into context: inout CanvasContext) {
         for x in 1..<game.board.width {
@@ -46,7 +45,7 @@ struct BoardDrawing: CanvasDrawing, Equatable {
                 ),
                 character: "─",
                 foreground: .white
-              )            
+            )
         }
     }
 
@@ -59,7 +58,7 @@ struct BoardDrawing: CanvasDrawing, Equatable {
                 ),
                 character: "─",
                 foreground: .white
-              )            
+            )
         }
     }
 
@@ -72,7 +71,7 @@ struct BoardDrawing: CanvasDrawing, Equatable {
                 ),
                 character: "│",
                 foreground: .white
-              )            
+            )
         }
     }
 
@@ -85,7 +84,7 @@ struct BoardDrawing: CanvasDrawing, Equatable {
                 ),
                 character: "│",
                 foreground: .white
-              )            
+            )
         }
     }
 
@@ -147,6 +146,11 @@ struct Game: Equatable {
         let height = 24
         self.board = Board(width: 60, height: 24)
         self.player = Player(position: .init(x: width / 2, y: height - 1))
-        self.invaders = []
+        
+        self.invaders = stride(from: 10, to: width - 9, by: 2).flatMap { x in
+            stride(from: 1, to: 6, by: 2).map { y in
+                Invader(position: .init(x: x, y: y))
+            }
+        }
     }
 }
