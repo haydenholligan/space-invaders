@@ -52,8 +52,10 @@ struct Game: Equatable {
     mutating func movePlayer(_ direction: MovementDirection) {
         switch direction {
         case .left:
+            guard player.position.x > 1 else { return }
             player.position.x -= 1
         case .right:
+            guard player.position.x < board.width - 1 else { return }
             player.position.x += 1
         }
     }
